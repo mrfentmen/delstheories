@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Del's Theories — Abdelrahman El Sayad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0F;
+    --text: #E8E8E0;
+    --accent: #3B6FD4;
+    --muted: #8A8A88;
+    --rule: #1E1E28;
+    --paper-hover: #12121A;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; margin: 0; padding: 0; }
+
+  html { scroll-padding-top: var(--safe-top); }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Serif', Georgia, serif;
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0A0A0F;
+      --text: #E8E8E0;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0A0A0F;
+    --text: #E8E8E0;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* Header */
+  header {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 64px;
+  }
+
+  .site-name {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .byline {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .byline a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .byline a:hover { text-decoration: underline; }
+
+  /* Intro */
+  .intro {
+    margin-bottom: 72px;
+  }
+
+  .intro p {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 60ch;
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    font-style: normal;
+    font-family: 'IBM Plex Serif', Georgia, serif;
+  }
+
+  /* Papers list */
+  .papers {
+    list-style: none;
+    margin-bottom: 80px;
+  }
+
+  .paper {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 0 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.15s ease;
+    margin: 0 -28px;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .paper:first-child {
+    border-top: 1px solid var(--rule);
+  }
+
+  .paper:hover {
+    background: var(--paper-hover);
+  }
+
+  .paper-num {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    padding-top: 3px;
+    font-style: italic;
+  }
+
+  .paper-body {}
+
+  .paper-title {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+
+  .paper-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 10px;
+    max-width: 55ch;
+  }
+
+  .paper-doi {
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 400;
+    opacity: 0.8;
+    transition: opacity 0.1s;
+    font-style: italic;
+  }
+
+  .paper-doi:hover { opacity: 1; text-decoration: underline; }
+
+  /* Audit section */
+  .audit-label {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    margin-top: 72px;
+    font-style: normal;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .audit-note {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 32px;
+    max-width: 58ch;
+    font-style: italic;
+  }
+
+  .paper.audit-paper {
+    border: 1px solid #1E2A42;
+    border-radius: 2px;
+    background: #0D0D18;
+    margin: 0 -4px;
+    padding: 28px 24px;
+  }
+
+  .paper.audit-paper:hover {
+    background: #111124;
+  }
+
+  /* Footer */
+  footer {
+    padding: 48px 0 64px;
+    border-top: 1px solid var(--rule);
+    margin-top: 80px;
+  }
+
+  .footer-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .footer-text a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .footer-text a:hover { color: var(--text); }
+
+  /* Focus styles */
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 480px) {
+    header { padding: 56px 0 44px; }
+    .paper { grid-template-columns: 24px 1fr; gap: 0 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <p class="site-name">mrfentmen.github.io/delstheories</p>
+    <h1>Del's Theories</h1>
+    <p class="byline">
+      Eleven published theories by <a href="https://zenodo.org/search?q=El+Sayad%2C+Abdelrahman&l=list&p=1&s=10&sort=bestmatch" target="_blank" rel="noopener">Abdelrahman El Sayad</a>, 2026.
+    </p>
+  </header>
+
+  <div class="intro">
+    <p>These are independent proposals, each graded on its own evidence and its own printed conditions for failure. They are not a system. They are a shelf. What they share, where they share it, is documented in the audit below.</p>
+  </div>
+
+  <p class="section-label">Eleven Theories</p>
+
+  <ul class="papers">
+
+    <li class="paper">
+      <span class="paper-num">1</span>
+      <div class="paper-body">
+        <p class="paper-title">Time Is More Important Than Life</p>
+        <p class="paper-desc">Life requires time. Time does not require life. The asymmetry ranks them: time is the arena, life is one of its contents.</p>
+        <a class="paper-doi" href="https://doi.org/10.5281/zenodo.24868508" target="_blank" rel="noopener">DOI 10.5281/zenodo.24868508</a>
+      </div>
+    </li>
+
+    <li class="paper">
+      <span class="paper-num">2</span>
+      <div class="paper-body">
+        <p class="paper-title">A One Way Street: Why Time Travel Only Runs Forward</p>
+        <p class="paper-desc">Every proposed route backward in time demands an ingredient nobody has observed. The record is a verdict, not a prohibition.</p>
+        <a class="paper-doi" href="https://doi.org/10.5281/zenodo.24462771" target="_blank" rel="noopener">DOI 10.5281/zenodo.24462771</a>
+      </div>
+    </li>
+
+    <li class="paper">
+      <span class="paper-num">3</span>
+      <div class="paper-body">
+        <p class="paper-title">Only Two Infinites</p>
+        <p class="paper-desc">Numbers and time have no last member. Everything else's endlessness is borrowed from one of those two and vanishes when the lender is removed.</p>
+        <a class="paper-doi" href="https://doi.org/10.5281/zenodo.24764078" target="_blank" rel="noopener">DOI 10.5281/zenodo.24764078</a>
+      </div>
+    </li>
+
+    <li class="paper">
+      <span class="paper-num">4</span>
+      <div class="paper-body">
+        <p class="paper-title">Why It Will Never Be Good Enough</p>
+        <p class="paper-desc">AI review cannot return a final verdict of perfect. Within a generation the critique format manufactures findings. Across generations each sharper reviewer finds what the last one missed.</p>
+        <a class="paper-doi" href="https://doi.org/10.5281/zenodo.24764064" target="_blank" rel="noopener">DOI 10.5281/zenodo.24764064</a>
+      </div>
+    </li>
+
+    <li class="paper">
+      <span class="paper-num">5</span>
+      <div class="paper-body">
+        <p class="paper-title">Collective Manifestation</p>
+        <p class="paper-desc">A collectively held description of a thing that does not yet exist contributes causally, through named channels, to that thing's eventual construction. Humanity's centuries-long build of artificial intelligence is the worked case.</p>
+        <a class="paper-doi" href="https://doi.org/10.5281/zenodo.24895626" target="_blank" rel="noopener">DOI 10.5281/zenodo.24895626</a>
+      </div>
+    </li>
+
+    <li class="paper">
+      <span class="paper-num">6</span>
+      <div class="paper-body">
+        <p class="paper-title">Time Is the Bottleneck</p>
+        <p class="paper-desc">AI's binding constraint is not memory or energy. A reasoning chain whose next step depends on the step before it cannot be parallelized away. It can only be waited through.</p>
+        <a class="paper-doi" href="https://doi.org/10.5281/zenodo.24764043" target="_blank" rel="noopener">DOI 10.5281/zenodo.24764043</a>
+      </div>
+    </li>
+
+    <li class="paper">
+      <span class="paper-num">7</span>
+      <div class="paper-body">
+        <p class="paper-title">UBI Will Come Eventually</p>
+        <p class="paper-desc">When anyone can rebuild an expensive product in a day, price collapses first. The tax base erodes. The state runs out of moves. Universal basic income arrives as a forced endpoint, not a political choice.</p>
+        <a class="paper-doi" href="https://doi.org/10.5281/zenodo.24764099" target="_blank" rel="noopener">DOI 10.5281/zenodo.24764099</a>
+      </div>
+    </li>
+
+    <li class="paper">
+      <span class="paper-num">8</span>
+      <div class="paper-body">
+        <p class="paper-title">The AI Revolution</p>
+        <p class="paper-desc">Two human fronts form over AI. Every attack manufactures defenders. Every act of defense manufactures martyrs for the resistance. The fronts radicalize each other. The machines are the territory.</p>
+        <a class="paper-doi" href="https://doi.org/10.5281/zenodo.24628171" target="_blank" rel="noopener">DOI 10.5281/zenodo.24628171</a>
+      </div>
+    </li>
+
+    <li class="paper">
+      <span class="paper-num">9</span>
+      <div class="paper-body">
+        <p class="paper-title">A Testable Framework for Interdimensional Contact</p>
+        <p class="paper-desc">Some reported phenomena may be slices of conscious beings in an adjacent space. The Shyness Theorem names the core difficulty: a subject that can register the intent of a test cannot be studied by any method that depends on it not registering.</p>
+        <a class="paper-doi" href="https://doi.org/10.5281/zenodo.24462759" target="_blank" rel="noopener">DOI 10.5281/zenodo.24462759</a>
+      </div>
+    </li>
+
+    <li class="paper">
+      <span class="paper-num">10</span>
+      <div class="paper-body">
+        <p class="paper-title">Connected Universes: The End of Everything</p>
+        <p class="paper-desc">All universes hold each other up through the consequences of what happens inside them. A collapse that begins in one cannot stay there. It spreads until every universe has fallen and time ends.</p>
+        <a class="paper-doi" href="https://doi.org/10.5281/zenodo.24918609" target="_blank" rel="noopener">DOI 10.5281/zenodo.24918609</a>
+      </div>
+    </li>
+
+    <li class="paper">
+      <span class="paper-num">11</span>
+      <div class="paper-body">
+        <p class="paper-title">A Counting Argument for a Second Sentient Universe</p>
+        <p class="paper-desc">Given a large finite number of universes and a per-universe probability of sentience, the existence of one confirmed sentient universe raises the probability of at least one more above fifty percent. We are the proof of concept and the data point.</p>
+        <a class="paper-doi" href="https://doi.org/10.5281/zenodo.24764009" target="_blank" rel="noopener">DOI 10.5281/zenodo.24764009</a>
+      </div>
+    </li>
+
+  </ul>
+
+  <p class="audit-label">Audit</p>
+
+  <p class="audit-note">On 2026-12-07, Claude read the eleven theories and claimed they are one argument written eleven times, naming that argument Total Causality. The paper below does to that claim what these theories try to do to any claim: states it plainly, grades it against the texts, prints what would make it fail, and reports the result without rounding it up.</p>
+
+  <ul class="papers" style="margin-bottom: 0;">
+    <li class="paper audit-paper">
+      <span class="paper-num">12</span>
+      <div class="paper-body">
+        <p class="paper-title">Total Causality: A Claim About Eleven Theories, Audited</p>
+        <p class="paper-desc">Verdict: supported with exceptions, the exceptions named. Four papers run the engine at full strength. Two run part of it. Five run other machinery, three of them assuming or asserting the engine's opposite. The count of theories remains eleven.</p>
+        <a class="paper-doi" href="https://doi.org/10.5281/zenodo.24925619" target="_blank" rel="noopener">DOI 10.5281/zenodo.24925619</a>
+      </div>
+    </li>
+  </ul>
+
+  <footer>
+    <p class="footer-text">
+      All papers published on <a href="https://zenodo.org" target="_blank" rel="noopener">Zenodo</a> under the name Abdelrahman El Sayad.
+      Site by the author. No tracking. No ads.
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>
